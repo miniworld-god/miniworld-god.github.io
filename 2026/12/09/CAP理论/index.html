@@ -1,0 +1,884 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="黄子成">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="引言在开始分布式系统的学习之前，不得不接触的一个最基础最重要的理论就是CAP理论，这是理解分布式系统的一个基础理念，根据CAP理论引申出了各种各样的现代的分布式系统设计理论，如BASE理论，PAECLEC理论等 那么为什么要去理解CAP理论呢，在分布式系统中又是怎么去用呢？我们以一个例子作为开头。我们有这么一个任务，制定了三个目标：1.既要提升系统的可用性2.又要在每时每刻都能看到实时的数据q3.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAP理论">
+<meta property="og:url" content="https://miniworld-god.github.io/2026/12/09/CAP%E7%90%86%E8%AE%BA/index.html">
+<meta property="og:site_name" content="黄子成的博客">
+<meta property="og:description" content="引言在开始分布式系统的学习之前，不得不接触的一个最基础最重要的理论就是CAP理论，这是理解分布式系统的一个基础理念，根据CAP理论引申出了各种各样的现代的分布式系统设计理论，如BASE理论，PAECLEC理论等 那么为什么要去理解CAP理论呢，在分布式系统中又是怎么去用呢？我们以一个例子作为开头。我们有这么一个任务，制定了三个目标：1.既要提升系统的可用性2.又要在每时每刻都能看到实时的数据q3.">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-09T12:41:17.000Z">
+<meta property="article:modified_time" content="2026-12-09T13:19:45.819Z">
+<meta property="article:author" content="黄子成">
+<meta property="article:tag" content="分布式理论基础">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>CAP理论 - 黄子成的博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"miniworld-god.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>HZC</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CAP理论"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-09 20:41" pubdate>
+          2026年12月9日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          53 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CAP理论</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>在开始分布式系统的学习之前，不得不接触的一个最基础最重要的理论就是CAP理论，这是理解分布式系统的一个基础理念，根据CAP理论引申出了各种各样的现代的分布式系统设计理论，如BASE理论，PAECLEC理论等</p>
+<p>那么为什么要去理解CAP理论呢，在分布式系统中又是怎么去用呢？我们以一个例子作为开头。<br>我们有这么一个任务，制定了三个目标：<br>1.既要提升系统的可用性<br>2.又要在每时每刻都能看到实时的数据q<br>3.系统还要有提升的容错能力</p>
+<p>如果不了解CAP理论的话，你可能就会盲目接下来，然后就被卡在一个需求的死循环里面。<br>但是如果你理解了CAP，那么你会发现这个任务基本上是不可能完成的，因为在一个分布式系统最多只能满足C(Consistency)一致性,A(Availability)可用性，P(Partition tolerance)分区容错性这三个选项里面的两项。<br>从这时候开始，我们可以抛出几个疑问：<br>1.一致性，可用性，分区容错性具体是什么，在实际场景里面是如何体现的?<br>2.为什么CAP理论规定CAP三个特性只能同时满足两个?<br>3.在实际的应用开发里面应该怎么去取舍CAP，哪些开发场景适合适合(CP，AP, AC)?</p>
+<h2 id="CAP的定义"><a href="#CAP的定义" class="headerlink" title="CAP的定义"></a>CAP的定义</h2><h3 id="C-Consistency-数据一致性"><a href="#C-Consistency-数据一致性" class="headerlink" title="C(Consistency)数据一致性"></a>C(Consistency)数据一致性</h3><p>在开始之前，我们先明确什么是数据一致性。数据一致性就是数据能一起变化，能让数据整齐划一<br>那么数据什么时候会变化呢，数据怎么样才叫做一起变化<br>现在我们举一个例子，假如说在一个分布式存储的系统里面，有两个存储节点A和B，这个时候节点A被一个客户端1写入了一个数据，同时一个客户端2向B提出了读请求，保证读取到的数据一定是客户端1写入进去的数据，这个时候保证了数据是一致的</p>
+<p>所以<br>数据在何时变化：仅且仅当包含数据的服务，收到数据更新请求的时候，数据才会发生变化。而数据更新请求则仅包括数据的增、删、改这三种请求，而这三种请求又被统称为写请求。所以，数据只有在写请求的时候才会发生变化。<br>数据怎么样叫做一起变化，也就是一致性？怎么判断数据符合一致性呢？<br>根据以上的例子我们可以得知，系统的一致性是由读请求确定的，当客户端2读到的数据是客户端1写入的数据的时候，虽然读的两个节点不同，但是数据相同就满足了一致性<br>但是系统中总有出错的时候呀，这个时候怎么判断一致性呢<br>当A的写数据没有同步到B节点的时候，B读出的数据仍然是旧数据，那么怎么表明这个系统满足了一致性呢<br>为了解决这个问题，保证系统的一致性，节点A会给客户端1返回一个写入错误，说明这个数据没有完成一致性检验</p>
+<h3 id="A-Availability-可用性"><a href="#A-Availability-可用性" class="headerlink" title="A(Availability)可用性"></a>A(Availability)可用性</h3><p>可用性主要针对的是系统的结果<br>可用性通常考究两个条件：<br>1.返回结果必须在合理的时间以内，这个合理的时间是根据业务来定的。业务说必须 100 毫秒内返回，合理的时间就是 100 毫秒，需要 1 秒内返回，那就是 1 秒，如果业务定的 100 毫秒，结果却在 1 秒才返回，那么这个系统就不满足可用性。<br>2.需要系统内能正常接收请求的所有节点都返回结果。这包含了两重含义：<br>（1）如果节点不能正常接收请求了，比如宕机了，系统崩溃了，而其他节点依然能正常接收请求，那么，我们说系统依然是可用的，也就是说，部分宕机没事儿，不影响可用性指标。<br>（2）如果节点能正常接收请求，但是发现节点内部数据有问题，那么也必须返回结果，哪怕返回的结果是有问题的。比如，系统有两个节点，其中有一个节点数据是三天前的，另一个节点是两分钟前的，如果，一个读请求跑到了包含了三天前数据的那个节点上，抱歉，这个节点不能拒绝，必须返回这个三天前的数据，即使它可能不太合理。</p>
+<h3 id="P-Partition-tolerance-分区容忍性"><a href="#P-Partition-tolerance-分区容忍性" class="headerlink" title="P(Partition tolerance)分区容忍性"></a>P(Partition tolerance)分区容忍性</h3><p>分布式的存储系统通常包含许多的节点，而这些节点通常是通过网络来进行通信的，然而网络通信不保证每时每刻都有链接，可能路由出现问题等，这个时候数据的读写请求可能传递不到另外一个节点。所以整个系统会出现各个节点分离的情况，也就是分区。但是整个系统不会因为这一个分区而导致整个系统瘫痪，也就是说，发生分区的时候，要保证整个系统不会因此而发生崩溃。<br>这里面的容忍性包括两个方面：<br>1.发生分区的时候，整个系统还能保证可用<br>2.发生分区的时候，当有客户端读分区后的节点的数据，也会返回，即使这个数据在另外一个分区被更新了</p>
+<h2 id="如何选择CAP里面的特性"><a href="#如何选择CAP里面的特性" class="headerlink" title="如何选择CAP里面的特性"></a>如何选择CAP里面的特性</h2><p>从上文我们可以知道，CAP理论说明了一整个分布式系统只能选择两个特性<br>但是在这道选择题里面，P是被固定在必选选项里面的，也就是说，在分布式系统里面，P是必须发生的，如果不选P的话，那么一旦发生分区错误，整个系统就会崩溃，这是不合实际的<br>所以我们现在要在P的前提下对C和A里面做取舍，也就是说当发生分区错误的时候系统该如何取舍，所以也就分为了AP系统和CP系统。</p>
+<h3 id="CP系统"><a href="#CP系统" class="headerlink" title="CP系统"></a>CP系统</h3><p>满足了一致性，也就是说，当发生分区错误的时候，客户端任何请求都会被卡死或者超时，为了保证系统的每个节点都能返回一样的数据，这就是CP系统</p>
+<h3 id="AP系统"><a href="#AP系统" class="headerlink" title="AP系统"></a>AP系统</h3><p>满足了可用性，也就是说，当发生分区错误的时候，客户端可以访问数据，但是这个数据可能时新数据也可能是老数据，这就是AP系统</p>
+<h2 id="具体在什么场景使用各类系统？"><a href="#具体在什么场景使用各类系统？" class="headerlink" title="具体在什么场景使用各类系统？"></a>具体在什么场景使用各类系统？</h2><p>以上内容我们学习到了CAP理论，以及CAP的定义和现实开发的应用类型<br>那具体在哪些场景去使用呢?<br>让我们再回看CP和AP的属性：</p>
+<p>·AP系统：在分区发生时优先保证可用性和分区容错性，允许系统在部分节点不可用时继续提供服务，但可能牺牲数据一致性。<br>所以AP保证的是及时可用，但是对数据的一致性的要求不是很高，也就是说AP系统适用于对高可用性要求较高的场景，如实时推荐系统、社交网络等。</p>
+<p>·CP系统：在分区发生时优先保证一致性和分区容错性，确保所有节点数据一致，但可能牺牲可用性。<br>也就是说CP系统对数据是要求高度一致性的，适合对数据一致性要求严格的场景，如金融交易、订单系统等。</p>
+<h3 id="具体适用的场景"><a href="#具体适用的场景" class="headerlink" title="具体适用的场景"></a>具体适用的场景</h3><h4 id="AP系统的典型场景："><a href="#AP系统的典型场景：" class="headerlink" title="AP系统的典型场景："></a>AP系统的典型场景：</h4><p>实时数据流处理（如社交媒体动态更新）。<br>高并发读操作的系统（如内容分发网络）。<br>允许短暂数据不一致但对可用性要求高的服务（如天气预报、广告推荐）。<br>CP系统的典型场景：</p>
+<h4 id="CP系统的典型场景："><a href="#CP系统的典型场景：" class="headerlink" title="CP系统的典型场景："></a>CP系统的典型场景：</h4><p>需要强一致性的金融系统（如银行转账、支付清算）。<br>分布式数据库的主从同步（如MySQL集群）。<br>对数据准确性要求高的系统（如库存管理、医疗记录）。<br>框架 设计中的应用</p>
+<h4 id="AP框架："><a href="#AP框架：" class="headerlink" title="AP框架："></a>AP框架：</h4><p>Cassandra：一种高可用的NoSQL数据库，优先保证可用性和分区容错性，适合写入密集型的AP场景。<br>DynamoDB：亚马逊的分布式键值存储，通过最终一致性模型实现高可用性。<br>Eureka：Netflix的服务发现框架，设计为AP系统，确保服务注册中心的高可用性。<br>CP框架：</p>
+<h4 id="CP框架："><a href="#CP框架：" class="headerlink" title="CP框架："></a>CP框架：</h4><p>ZooKeeper：分布式协调服务，提供强一致性，用于配置管理、分布式锁等CP场景。<br>etcd：键值存储系统，基于Raft协议实现强一致性，常用于Kubernetes等分布式系统的元数据管理。<br>HBase：分布式列式数据库，通过主从架构保证数据一致性，适合CP场景。</p>
+<h4 id="选择依据"><a href="#选择依据" class="headerlink" title="选择依据"></a>选择依据</h4><p>·选择AP：当系统需要高可用性且可以容忍短暂数据不一致时，AP是更优选择。例如，社交媒体的点赞功能可以接受短暂的数据延迟。</p>
+<p>·选择CP：当系统要求数据强一致性且可以接受短暂不可用时，CP更合适。例如，金融系统的转账操作必须保证数据绝对一致。</p>
+<h2 id="CAP理论可能会出现的一些误区"><a href="#CAP理论可能会出现的一些误区" class="headerlink" title="CAP理论可能会出现的一些误区"></a>CAP理论可能会出现的一些误区</h2><h3 id="误解一：分布式系统因为-CAP-定理放弃了-C-或者-A-中的其中一个"><a href="#误解一：分布式系统因为-CAP-定理放弃了-C-或者-A-中的其中一个" class="headerlink" title="误解一：分布式系统因为 CAP 定理放弃了 C 或者 A 中的其中一个"></a>误解一：分布式系统因为 CAP 定理放弃了 C 或者 A 中的其中一个</h3><p>很多人在没有对 CAP 做深入了解的情况下，听到很多人说分布式系统必须在 CAP 三个特性里选择两个，就觉得一套分布式系统肯定要么只有可用性要么只有一致性，不存在完整的可用性和一致性功能。</p>
+<p>这种理解是大有问题的。因为，P 这种问题发生的概率非常低，所以：</p>
+<p>当没有出现分区问题的时候，系统就应该有完美的数据一致性和可用性。</p>
+<p>你什么时候见过一个系统，当内部没有问题的时候，会经常让外部请求卡一下的？要么就冷不丁的提供陈旧的老数据？那还能叫系统吗？</p>
+<h3 id="误解二：C-和-A-之间的选择是针对整个分布式系统的，只能整体考虑-C-和-A-之间的选择"><a href="#误解二：C-和-A-之间的选择是针对整个分布式系统的，只能整体考虑-C-和-A-之间的选择" class="headerlink" title="误解二：C 和 A 之间的选择是针对整个分布式系统的，只能整体考虑 C 和 A 之间的选择"></a>误解二：C 和 A 之间的选择是针对整个分布式系统的，只能整体考虑 C 和 A 之间的选择</h3><p>这个理解也是不对的。当分区发生的时候，其实对一致性和可用性的抉择是局部性的，而不是针对整个系统的。</p>
+<p>可能是在一些子系统做一些抉择，甚至很可能只需要对某个事件或者数据，做一致性和可用性的抉择而已。</p>
+<p>比如，当我们做一套支付系统的时候，会员的财务相关像账户余额，账务流水是必须强一致性的。这时候，你就要考虑选 C。但是，会员的名字，会员的支付设置就不必考虑强一致性，可以选择可用性 A。</p>
+<p>一套分布式系统的运行，就像人生一样，就是一次又一次的选择。在不同阶段，不同的时刻有不同的事件发生的时候，又怎么可能会有完全一样的选择呢？</p>
+<h3 id="误解三：CAP-的三个特性只有是和否两种极端选择，而不是一个范围"><a href="#误解三：CAP-的三个特性只有是和否两种极端选择，而不是一个范围" class="headerlink" title="误解三：CAP 的三个特性只有是和否两种极端选择，而不是一个范围"></a>误解三：CAP 的三个特性只有是和否两种极端选择，而不是一个范围</h3><p>这种二元性的理解更是极其误导人。</p>
+<p>CAP 理论的三种特性不是 Boolean 类型的，不是一致和不一致，可用和不可用，分区和没分区的这类二选一的选项。而是这三种特性都是范围类型。</p>
+<p>拿可用性来说，就像我从银行取钱。当我目的是派发压岁钱的时候，我很可能就想全要新票子，但是，新票子很可能就还得多一个步骤，就是需要拿旧票子去换一些新票，此时，我可以多等会儿，能拿到新票子就好。而当我的目的就是做生活花销的时候，票子是新是旧，我根本不那么关心，快点拿到钱就行。这就是可用性的范围需求之一，对时延性的要求。</p>
+<p>再比如，分区容错则由于探测机制的问题，可能还得各节点搞投票去协商分区是否存在，当某一台机器出现了问题，可能不影响业务的话，就会被机器投票认为分区不存在。然后一直等到多数机器出现了问题，才会投票确认出现了分区问题。这就好像新冠疫情，还会分低、中、高风险区呢，不是一出现通信故障就都被逻辑认定为分区问题。</p>
+<h2 id="CAP-理论的一些疑问"><a href="#CAP-理论的一些疑问" class="headerlink" title="CAP 理论的一些疑问"></a>CAP 理论的一些疑问</h2><h3 id="疑问一：在遵从-CAP-定理的系统中是否适合任意的写请求"><a href="#疑问一：在遵从-CAP-定理的系统中是否适合任意的写请求" class="headerlink" title="疑问一：在遵从 CAP 定理的系统中是否适合任意的写请求"></a>疑问一：在遵从 CAP 定理的系统中是否适合任意的写请求</h3><p>首先，在 CAP 定理中，关于一致性会有多种说法，但是总的来说，都是在描述数据最新版本的可见性。而这些可见性往往代表的是读请求返回的数据的可见性。</p>
+<p>那么问题来了，当我们要求读数据的可见性的时候，对写数据有什么要求吗？</p>
+<p>比如，我们系统有三个节点，一个客户端给这个系统发了一个写请求，要求系统写入一个值为 20 的数据。那么，如果要满足 CAP 定理中的一致性，就需要在写完 20 这个数据之后，当其他客户端请求读取这个值为 20 的数据之后，无论请求被转发到系统中任何节点都能返回这个值。</p>
+<p>这就要求写入这个值为 20 的写请求必须成功写到三个节点上，此时，系统就满足了写一致性的。所以，我们可以说对于读一致性的要求是同时约束了写一致性的。</p>
+<p>其次，在 CAP 定理中，可用性本身要求对读、写请求都要处理。如果我们以可用性作为标准的时候，在发生分区错误时，由于我们对读请求并没有强行要求返回完全准确的数据，所以，可能在本次读请求之前的最近一次写请求可能是部分失败的。</p>
+<p>同样的例子，我们的分布式系统由三个节点组成，最近一次写请求想把值为 20 的数据写到三个节点上。但是，由于发生了分区问题，有一个节点通信故障，写请求写不过去，因此只有两个节点包含了值为 20 的数据。</p>
+<p>此时，写请求会返回给客户端一个结果，可能会告诉客户端写入成功了，也可能告诉客户端写入部分成功。</p>
+<p>这时候，当后续的读请求恰巧被发送到有通信故障的那个节点，系统可能只能返回一个空的结果。但是，由于系统处理和返回了读写请求，所以，系统是满足了 CAP 中的可用性的。</p>
+<h3 id="疑问二：数据分片和数据副本的分布式系统是否都遵守-CAP-定理"><a href="#疑问二：数据分片和数据副本的分布式系统是否都遵守-CAP-定理" class="headerlink" title="疑问二：数据分片和数据副本的分布式系统是否都遵守 CAP 定理"></a>疑问二：数据分片和数据副本的分布式系统是否都遵守 CAP 定理</h3><p>我们知道，在一套大规模的分布式系统里，一定是既需要把海量数据做切分，存储到不同的机器上，也需要对这些存储了数据的机器做副本备份的。</p>
+<p>那么，如果，一个分布式系统里只有数据分片存储或者只有数据副本存储，他们都会遵守 CAP 定理吗？</p>
+<p>答案是当数据分片时，也是要遵守 CAP 定理，但是，是种非常特殊的遵守。</p>
+<p>当在一套分布式系统只有分片存储的时候，CAP 理论会表现成什么样？</p>
+<p>比如，我们有个分布式系统，由三个节点 a、b、c 组成。其中节点 a 存放了 A 表的数据，b 存放了 B 表的数据，c 存放了 C 表的数据。</p>
+<p>如果有一个业务，它的意图是想往 A 表插入一条新数据，在 B 表删除一条已有数据，在 C 表更新一条老数据，这个分布式系统该怎么处理这种业务？</p>
+<p>技术上我们对这种一个意图想做多件事的情况往往会包装成一个事务。当我们包装成一个事务以后，我们可能会通过先在 a 节点执行，然后去 b 节点执行，最后去 c 节点执行，等到都成功了，才会返回成功。</p>
+<p>但是，发生了分区以后怎么办？当在 a、b 节点都成功了，到 c 发现发生了通信故障？</p>
+<p>此时，根据 CAP 定理，你有两个选择，要么就直接返回一个部分成功的结果给客户端，要么直接卡死等客户端超时或者返回失败给客户端。当返回部分成功的时候，这就是选择了可用性（A），当卡死或者返回失败给客户端的时候，就是选择了一致性（C）。</p>
+<p>可是，我们将请求包装成了事务，而事务是要求要么都成功，要么都失败……为了遵守这种要求，对于分布式只有分片的情况，迫于客观条件，只能选择C。所以分片的分布式系统，往往都是 CP 的系统。</p>
+<p>可选择，但是无法选择是分布式系统只有分片数据存储的情况时，遵守 CAP 定理的特殊表现。</p>
+<p>而当分布式系统是多个节点，每个节点存储了完整的一套数据，别的节点只是完整数据的备份的时候，即使事务只在一台机器上成功，当发生分区故障的时候，我们也是可以有充分的余地选择是单机事务的回退 or 就此认为写成功的。</p>
+<p>单机事务的回退，就可以对外表现为选择了一致性。</p>
+<p>就此认为写成功，则可以认为选择了可用性。</p>
+<h3 id="疑问三：为何有时候区分一个系统是-AP-还是-CP-是如此之难"><a href="#疑问三：为何有时候区分一个系统是-AP-还是-CP-是如此之难" class="headerlink" title="疑问三：为何有时候区分一个系统是 AP 还是 CP 是如此之难"></a>疑问三：为何有时候区分一个系统是 AP 还是 CP 是如此之难</h3><p>因为，就像我们前面讲过的，由于 AP 或者 CP 的选择，可能仅局限为整套系统的局部，甚至某些特殊的数据上，而我们又是用这种局部的特性去描述了整套系统，所以就导致了区分的困难。而这本身其实也日渐成为了 CAP 的一个大问题，从而被人诟病。</p>
+<h2 id="CAP-的不足"><a href="#CAP-的不足" class="headerlink" title="CAP 的不足"></a>CAP 的不足</h2><p>CAP 定理本身是没有考虑网络延迟的问题的，它认为一致性是立即生效的，但是，要保持一致性，是需要时间成本的，这就导致往往分布式系统多选择 AP 方式<br>由于时代的演变，CAP 定理在针对所有分布式系统的时候，出现了一些力不从心的情况，导致很多时候它自己会把以前很严谨的数学定义改成了比较松弛的业务定义，类似于我们看到，CAP 定理把一致性、可用性、分区容错都变成了一个范围属性，而这和 CAP 定理本身这种数学定理般的称呼是有冲突的，出现了不符合数学严谨定义的问题。<br>在实践中以及后来 CAP 定理的提出者也承认，一致性和可用性并不仅仅是二选一的问题，只是一些重要性的区别，当强调一致性的时候，并不表示可用性是完全不可用的状态。比如，Zookeeper 只是在 master 出现问题的时候，才可能出现几十秒的不可用状态，而别的时候，都会以各种方式保证系统的可用性。而强调可用性的时候，也往往会采用一些技术手段，去保证数据最终是一致的。CAP 定理并没有给出这些情况的具体描述。<br>CAP 理论从工程角度来看只是一种状态的描述，它告诉大家当有错的时候，分布式系统可能处在什么状态。但是，状态是可能变化的。状态间如何转换，如何修补，如何恢复是没有提供方向的。</p>
+<h2 id="CAP理论的延申"><a href="#CAP理论的延申" class="headerlink" title="CAP理论的延申"></a>CAP理论的延申</h2><p>CAP理论作为最基础的理论，实际上再很多场景需要进行一些优化，比如在一些时候，两个节点的传输是需要时间的，这个时候一个客户端可能会对一个节点发出写请求，但是这个节点同时会向其他节点发送这个写请求，这是需要时间的，但是用户难道要等这个节点完成所有写节点并且接收到ACK才返回给用户写入完成吗?这显然是不合理的，所以延伸出了PACELC理论，下面简单讨论一下CAP理论的延申</p>
+<h3 id="PACELC理论"><a href="#PACELC理论" class="headerlink" title="PACELC理论"></a>PACELC理论</h3><h3 id="BASE理论"><a href="#BASE理论" class="headerlink" title="BASE理论"></a>BASE理论</h3><h3 id="NWR多数派理论"><a href="#NWR多数派理论" class="headerlink" title="NWR多数派理论"></a>NWR多数派理论</h3><h3 id="一致性理论"><a href="#一致性理论" class="headerlink" title="一致性理论"></a>一致性理论</h3><h3 id="一致性hash算法"><a href="#一致性hash算法" class="headerlink" title="一致性hash算法"></a>一致性hash算法</h3>
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%80%E6%9C%AF/" class="category-chain-item">技术</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80/" class="print-no-link">#分布式理论基础</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CAP理论</div>
+      <div>https://miniworld-god.github.io/2026/12/09/CAP理论/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>黄子成</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/09/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" title="我的第一篇博客">
+                        <span class="hidden-mobile">我的第一篇博客</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/openkounter.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
