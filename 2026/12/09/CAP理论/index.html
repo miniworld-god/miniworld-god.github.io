@@ -26,11 +26,13 @@
 <meta property="og:site_name" content="黄子成的博客">
 <meta property="og:description" content="引言在开始分布式系统的学习之前，不得不接触的一个最基础最重要的理论就是CAP理论，这是理解分布式系统的一个基础理念，根据CAP理论引申出了各种各样的现代的分布式系统设计理论，如BASE理论，PAECLEC理论等 那么为什么要去理解CAP理论呢，在分布式系统中又是怎么去用呢？我们以一个例子作为开头。我们有这么一个任务，制定了三个目标：1.既要提升系统的可用性2.又要在每时每刻都能看到实时的数据q3.">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://miniworld-god.github.io/images/CAP.png">
 <meta property="article:published_time" content="2026-12-09T12:41:17.000Z">
-<meta property="article:modified_time" content="2026-12-09T13:19:45.819Z">
+<meta property="article:modified_time" content="2026-12-09T13:38:05.188Z">
 <meta property="article:author" content="黄子成">
 <meta property="article:tag" content="分布式理论基础">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://miniworld-god.github.io/images/CAP.png">
   
   
   
@@ -400,6 +402,8 @@
                 <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>在开始分布式系统的学习之前，不得不接触的一个最基础最重要的理论就是CAP理论，这是理解分布式系统的一个基础理念，根据CAP理论引申出了各种各样的现代的分布式系统设计理论，如BASE理论，PAECLEC理论等</p>
 <p>那么为什么要去理解CAP理论呢，在分布式系统中又是怎么去用呢？我们以一个例子作为开头。<br>我们有这么一个任务，制定了三个目标：<br>1.既要提升系统的可用性<br>2.又要在每时每刻都能看到实时的数据q<br>3.系统还要有提升的容错能力</p>
 <p>如果不了解CAP理论的话，你可能就会盲目接下来，然后就被卡在一个需求的死循环里面。<br>但是如果你理解了CAP，那么你会发现这个任务基本上是不可能完成的，因为在一个分布式系统最多只能满足C(Consistency)一致性,A(Availability)可用性，P(Partition tolerance)分区容错性这三个选项里面的两项。<br>从这时候开始，我们可以抛出几个疑问：<br>1.一致性，可用性，分区容错性具体是什么，在实际场景里面是如何体现的?<br>2.为什么CAP理论规定CAP三个特性只能同时满足两个?<br>3.在实际的应用开发里面应该怎么去取舍CAP，哪些开发场景适合适合(CP，AP, AC)?</p>
+<img src="/images/CAP.png" srcset="/img/loading.gif" lazyload style="width:60%; height:auto;">
+
 <h2 id="CAP的定义"><a href="#CAP的定义" class="headerlink" title="CAP的定义"></a>CAP的定义</h2><h3 id="C-Consistency-数据一致性"><a href="#C-Consistency-数据一致性" class="headerlink" title="C(Consistency)数据一致性"></a>C(Consistency)数据一致性</h3><p>在开始之前，我们先明确什么是数据一致性。数据一致性就是数据能一起变化，能让数据整齐划一<br>那么数据什么时候会变化呢，数据怎么样才叫做一起变化<br>现在我们举一个例子，假如说在一个分布式存储的系统里面，有两个存储节点A和B，这个时候节点A被一个客户端1写入了一个数据，同时一个客户端2向B提出了读请求，保证读取到的数据一定是客户端1写入进去的数据，这个时候保证了数据是一致的</p>
 <p>所以<br>数据在何时变化：仅且仅当包含数据的服务，收到数据更新请求的时候，数据才会发生变化。而数据更新请求则仅包括数据的增、删、改这三种请求，而这三种请求又被统称为写请求。所以，数据只有在写请求的时候才会发生变化。<br>数据怎么样叫做一起变化，也就是一致性？怎么判断数据符合一致性呢？<br>根据以上的例子我们可以得知，系统的一致性是由读请求确定的，当客户端2读到的数据是客户端1写入的数据的时候，虽然读的两个节点不同，但是数据相同就满足了一致性<br>但是系统中总有出错的时候呀，这个时候怎么判断一致性呢<br>当A的写数据没有同步到B节点的时候，B读出的数据仍然是旧数据，那么怎么表明这个系统满足了一致性呢<br>为了解决这个问题，保证系统的一致性，节点A会给客户端1返回一个写入错误，说明这个数据没有完成一致性检验</p>
 <h3 id="A-Availability-可用性"><a href="#A-Availability-可用性" class="headerlink" title="A(Availability)可用性"></a>A(Availability)可用性</h3><p>可用性主要针对的是系统的结果<br>可用性通常考究两个条件：<br>1.返回结果必须在合理的时间以内，这个合理的时间是根据业务来定的。业务说必须 100 毫秒内返回，合理的时间就是 100 毫秒，需要 1 秒内返回，那就是 1 秒，如果业务定的 100 毫秒，结果却在 1 秒才返回，那么这个系统就不满足可用性。<br>2.需要系统内能正常接收请求的所有节点都返回结果。这包含了两重含义：<br>（1）如果节点不能正常接收请求了，比如宕机了，系统崩溃了，而其他节点依然能正常接收请求，那么，我们说系统依然是可用的，也就是说，部分宕机没事儿，不影响可用性指标。<br>（2）如果节点能正常接收请求，但是发现节点内部数据有问题，那么也必须返回结果，哪怕返回的结果是有问题的。比如，系统有两个节点，其中有一个节点数据是三天前的，另一个节点是两分钟前的，如果，一个读请求跑到了包含了三天前数据的那个节点上，抱歉，这个节点不能拒绝，必须返回这个三天前的数据，即使它可能不太合理。</p>
