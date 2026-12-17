@@ -1,0 +1,899 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/snow.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="黄子成">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="前言 最近网络上ai的风潮愈演愈烈，gpt6.3在物联网掀起了不小的波浪，越来越多的人也开始使用ai，大面积的工作也会结合ai来不断提升效率。但是有ai，和会使用ai是两码事，ai也许不会取代程序员，但是会取代不会用ai的程序员。下面我来聊聊我关于ai的一些用法，以及在工作里面怎么去提效。 方法论 其实我们使用ai无非是为了完成一些比较耗时或者困难的任务，那么当我们遇到一个任务，从哪里开始解决呢？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="关于ai的使用">
+<meta property="og:url" content="https://miniworld-god.github.io/2026/12/17/%E5%85%B3%E4%BA%8Eai%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:site_name" content="黄子成的博客">
+<meta property="og:description" content="前言 最近网络上ai的风潮愈演愈烈，gpt6.3在物联网掀起了不小的波浪，越来越多的人也开始使用ai，大面积的工作也会结合ai来不断提升效率。但是有ai，和会使用ai是两码事，ai也许不会取代程序员，但是会取代不会用ai的程序员。下面我来聊聊我关于ai的一些用法，以及在工作里面怎么去提效。 方法论 其实我们使用ai无非是为了完成一些比较耗时或者困难的任务，那么当我们遇到一个任务，从哪里开始解决呢？">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://miniworld-god.github.io/images/%E6%96%B9%E6%B3%95%E8%AE%BA1.png">
+<meta property="article:published_time" content="2026-12-17T07:14:13.000Z">
+<meta property="article:modified_time" content="2026-12-17T08:49:23.666Z">
+<meta property="article:author" content="黄子成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://miniworld-god.github.io/images/%E6%96%B9%E6%B3%95%E8%AE%BA1.png">
+  
+  
+  
+  <title>关于ai的使用 - 黄子成的博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"miniworld-god.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>HZC</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/works/" target="_self">
+                <i class="iconfont icon-books"></i>
+                <span>项目记录</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/works/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-books"></i>
+                  <span>项目记录</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="关于ai的使用"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-17 15:14" pubdate>
+          2026年12月17日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          24 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">关于ai的使用</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="前言">前言</h2>
+<p>最近网络上ai的风潮愈演愈烈，gpt6.3在物联网掀起了不小的波浪，越来越多的人也开始使用ai，大面积的工作也会结合ai来不断提升效率。但是有ai，和会使用ai是两码事，ai也许不会取代程序员，但是会取代不会用ai的程序员。下面我来聊聊我关于ai的一些用法，以及在工作里面怎么去提效。</p>
+<h2 id="方法论">方法论</h2>
+<p>其实我们使用ai无非是为了完成一些比较耗时或者困难的任务，那么当我们遇到一个任务，从哪里开始解决呢？怎么开始？怎么进行呢？这些步骤在哲学里面被归结成一个叫做方法论的东西。</p>
+<p>那么什么是方法论呢？我们有怎么去使用方法论来结合ai使用呢？</p>
+<h3 id="什么是方法论">什么是方法论</h3>
+<p>·方法论，就是关于人们认识世界、改造世界的方法的理论。<br>
+·方法论指导人们用什么样的方式、方法来观察事物和处理问题。<br>
+·方法论是一种以解决问题为目标的理论体系或系统，通常涉及对问题阶段、任务、工具、方法技巧的论述。方法论会对一系列具体的·方法进行分析研究、系统总结并最终提出较为一般性的原则。<br>
+·方法论是一个哲学概念。人们关于“世界是什么、怎么样”的根本观点是世界观。用这种观点作指导去认识世界和改造世界，就成了方法论。<br>
+·方法论是普遍适用于各门具体社会科学并起指导作用的范畴、原则、理论、方法和手段的总和。</p>
+<p>所谓的方法论，就是让你做事前“动动脑子”，想一想有没有合适的方法去解决这些问题，如果你能想出个方法，去处理当前事项，那这就是你的“方法论”。发展至今，已经有很多成熟的方法论问世了，比如：关于时间管理的重要方法——四象限法则，它指导了人们怎么去合理规划手头的任务。<br>
+<img src="/images/方法论1.png" srcset="/img/loading.gif" lazyload style="width:60%; height:auto;"></p>
+<h3 id="有哪些常用的方法论">有哪些常用的方法论</h3>
+<p>在这里，我们只着重讲解5W2H方法论，如果对其他的方法论有兴趣可以在互联网上自行进行查阅</p>
+<p>5W2H方法论（七问分析法），广泛用于企业管理和技术活动，对于决策和执行性的活动措施非常有帮助，也有助于弥补考虑问题的疏漏。<br>
+5W：</p>
+<figure class="highlight avrasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs avrasm"><span class="hljs-symbol">Why:</span> 为什么？为什么这么做？理由是什么？原因是什么？<br><span class="hljs-symbol">What:</span> 是什么？目的是什么？做什么工作？<br><span class="hljs-symbol">Where:</span> 何处？在哪里做？从哪里入手？<br><span class="hljs-symbol">When:</span> 何时？ 什么时间完成？ 什么时机最合适？<br><span class="hljs-symbol">Who:</span> 谁？由谁来承担？谁来完成？谁负责？<br></code></pre></td></tr></table></figure>
+<p>2H：</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">How</span>: 怎么做？如何提升效率？ 如何实施？ 方法怎样？<br><span class="hljs-title class_">How</span> much: 多少？做到什么程度？数量如何？ 质量水平如何？费用产出如何？<br></code></pre></td></tr></table></figure>
+<p>5W2H非常适用于将一个问题打开，核心艺术是单点打透、追根溯源，适合处理点对点的简单问题。</p>
+<h2 id="如何使用方法论驱动ai工作">如何使用方法论驱动ai工作</h2>
+<p>举个例子，假如现在产品给我提了个需求，用户可以取消订单。那我直接跟ai说，帮我写一个取消订单的接口，能不能写出来呢？能，可能我这边还在看需求，它那边代码都写完了。</p>
+<p>那我再问一句，订单已经付过钱了，还能不能取消呢？如果能取消，钱要不要原路退回去？问到这里我发现，这个需求连我自己都没搞明白，那我怎么知道ai写出来的接口符不符合需求呢？</p>
+<p>这个时候就可以用到上面讲的5W2H了。如果我一时半会儿想不到要问哪些问题，我会先把这个需求丢给ai，让它反过来问我：</p>
+<blockquote>
+<p>现在要给用户加一个手动取消订单的功能。先别写代码，结合项目里现有的订单逻辑，用5W2H帮我梳理一下这个需求。能从代码里找到答案的，告诉我在哪个类的哪个方法里面找到的。剩下需要我跟产品确认的问题，逐条列出来问我。</p>
+</blockquote>
+<p>假设看完代码，又跟产品沟通了一下，最后整理出来这么几个结果：</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Why</span>：用户下错了单，不想等到订单超时自动取消。<br><span class="hljs-title class_">What</span>：用户可以手动取消订单，取消后要把下单时扣掉的库存加回去。<br><span class="hljs-title class_">Who</span>：谁下的单，谁才能取消。<br><span class="hljs-title class_">When</span>：只有待支付的订单可以取消，已经支付的订单走原有的退款流程。<br><span class="hljs-title class_">Where</span>：从订单详情页发起，后端在现有的订单模块里面实现。<br><span class="hljs-title class_">How</span>：复用超时自动取消订单的逻辑，手动取消时要校验当前登录用户的身份。<br><span class="hljs-title class_">How</span> much：这次只做后端接口。同一笔订单无论取消几次，库存都只能加回去一次。<br></code></pre></td></tr></table></figure>
+<p>这里面有个挺有意思的地方，既然订单超时了会自动取消，那项目里面是不是已经写过一遍取消订单的逻辑了？顺着ai给出的方法去看一下，可能连库存怎么加回去都已经写好了。那我接下来就可以让ai照着上面梳理好的需求，复用这部分代码，把手动取消的接口补上。</p>
+<p>写完了怎么知道对不对呢？比如原来有10件库存，我下单买了2件，还剩8件。这时候我手动点了取消，刚好超时取消的任务也跑了，最后库存应该是多少？当然是10件。让ai针对这个场景写个测试，如果跑完发现库存变成了12件，那哪怕页面上显示的是已取消，这个功能也是有问题的。</p>
+<p>所以平时用ai的时候，我也不会每次都把这7个问题挨个写一遍。大家可以回过头来看一下，最开始我只说了句“用户可以取消订单”，现在我已经知道哪些问题得去问产品，哪些代码可以拿来复用，甚至连写完了怎么测都想好了。那如果是在笔试里面，手头只有一份readme文档，又该怎么做呢？</p>
+<h2 id="在笔试中可能遇到的AI-coding怎么去解决">在笔试中可能遇到的AI coding怎么去解决</h2>
+<p>在今年的秋招里面，越来越多的互联网大厂开始在笔试里面加入AI coding的题目，给出一个项目文档，然后考生使用ai来完成作业。一开始我遇到也无从下手，只会让ai跟着readme文档做。但是后来，我慢慢搜索了一些技巧，在这里写几个我认为比较有效的，大家可以照着这些方法去牛客的AI coding练习里面试一下</p>
+<p>·首先第一步，会让AI不输出任何内容，只是单纯的去理解readme文档里面的一些需求要点。<br>
+·然后第二步，会让它去用SDD的方式，帮我生成三分文档，第一份是需求文档，叫PRD,第二份是技术文档和架构文档，这两个部分放在一个文档里面，然后第三个呢叫路线文档RoadMap，里面规划了我们按照怎样的顺序去把整个任务最终实现交付。<br>
+·如果有条件的话一定要加一个规则文档，这些规则文档是指的是我们编码的一些经验或者习惯，比如可以采用TDD的方式，要求在编写任何代码之前，先写测试用例，这个测试用例是一个单元测试用例，它不仅仅能够测一个逻辑单元，它也能够测整个端到端的一个输入输出是否符合预期</p>
+<h2 id="对于AI写后端代码怎么审核验收的（review）">对于AI写后端代码怎么审核验收的（review）</h2>
+<p>·先对齐需求，ai有时候会理解错需求，所以先检查生成出来的功能对的上需求。<br>
+把接口，方法，参数，返回值逐条核对<br>
+·检查边界条件，参数为空，数组越界，除零，超时，并发，第三方异常这些场景大概率不会考虑。<br>
+可以使用checklist对照着看，，空值，异常，超时，重试，并发，幂等，等事务回滚<br>
+·做安全审查<br>
+SQL拼接有没有注入风险，用户输入有没有校验转义，敏感信息有没有硬编码，日志会不会打印密码，Token和接口权限有没有漏掉。<br>
+·评估性能和资源<br>
+AI可能写出N+1查询，一次性加载全表，不分页，不加缓存等问题<br>
+·看可维护性<br>
+是否符合项目的代码规范，方法是不是单一职责，有没有过度设计，代码是否越界等问题<br>
+·补齐测试<br>
+单元测试，边界用例，异常用例，集成测试，回归测试</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%80%E6%9C%AF/" class="category-chain-item">技术</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>关于ai的使用</div>
+      <div>https://miniworld-god.github.io/2026/12/17/关于ai的使用/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>黄子成</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月17日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/13/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/" title="背包问题">
+                        <span class="hidden-mobile">背包问题</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/openkounter.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
